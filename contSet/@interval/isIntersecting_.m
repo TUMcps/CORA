@@ -74,8 +74,8 @@ if isa(S,'interval')
     sup1 = I.sup; inf1 = I.inf;
     sup2 = S.sup; inf2 = S.inf;
     
-    % loop over all dimensions separately
-    for i = 1:length(I)
+    % check every entry, including all columns and pages
+    for i = 1:numel(inf1)
         if ~aux_isIntersecting1D(inf1(i),sup1(i),inf2(i),sup2(i),tol)
             res = false;
             return
