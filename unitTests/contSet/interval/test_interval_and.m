@@ -32,6 +32,13 @@ I = I1 & I2;
 I_true = interval([-10;2;11],[-6;8;12]);
 assert(isequal(I,I_true));
 
+% overlapping interval matrices with distinct bounds in each column
+I1 = interval([0 4;8 12],[3 7;11 15]);
+I2 = interval([1 5;9 13],[2 6;10 14]);
+I = I1 & I2;
+assert(isequal(infimum(I),infimum(I2)));
+assert(isequal(supremum(I),supremum(I2)));
+
 % bounded, degenerate intersection
 I1 = interval([-2;3;1],[5;4;1]);
 I2 = interval([5;3;0],[8;5;2]);
@@ -92,6 +99,9 @@ ub(:,:,1,2) = [1 2; 0 4];
 ub(:,:,1,3) = [2 3; -0.5 2];
 ub(:,:,2,1) = [-1 3; 0 2];
 I = interval(lb,ub);
+I_and = I & I;
+assert(isequal(infimum(I_and),lb));
+assert(isequal(supremum(I_and),ub));
 Iabs = abs(I);
 assert(representsa(and(I,Iabs),'emptySet'));
 
