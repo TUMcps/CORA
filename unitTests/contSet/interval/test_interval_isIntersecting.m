@@ -68,11 +68,20 @@ I1 = interval(-1,1);
 I2 = interval([-1;-2],[2;1]);
 assertThrowsAs(@isIntersecting,'CORA:dimensionMismatch',I1,I2);
 
+% interval matrices that are disjoint only in the second column
+I1 = interval(zeros(2),ones(2));
+I2 = interval([0 2;0 0],[1 3;1 1]);
+assert(~isIntersecting(I1,I2));
+assert(~isIntersecting(I2,I1));
+
 % n-d arrays
 lb = reshape([ 1.000 3.000 2.000 5.000 -3.000 0.000 2.000 1.000 0.000 -2.000 -1.000 3.000 0.000 0.000 0.000 0.000 1.000 -1.000 1.000 0.000 0.000 0.000 0.000 0.000 ], [2,2,2,3]);
 ub = reshape([ 1.500 4.000 4.000 10.000 -1.000 0.000 3.000 2.000 1.000 0.000 2.000 4.000 0.000 0.000 0.000 0.000 2.000 -0.500 3.000 2.000 0.000 0.000 0.000 0.000 ], [2,2,2,3]);
 I = interval(lb,ub);
-assert(isIntersecting(I,I))
+assert(isIntersecting(I,I));
+lb(end) = ub(end) + 1;
+ub(end) = lb(end) + 1;
+assert(~isIntersecting(I,interval(lb,ub)));
 
 % test completed
 res = true;
