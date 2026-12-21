@@ -1,6 +1,7 @@
 classdef reachSetAnalyzer < matlab.mixin.Copyable
 % reachSetAnalyzer - construct three-valued signals for the given atomic
 %    propositions over reachable sets
+%    Each root-to-leaf path produces an independent map of signals.
 %
 % Syntax:
 %    analyzer = reachSetAnalyzer(aps, 10)
@@ -79,7 +80,7 @@ methods
             end
 
             % use the current copy for last child
-            out = [out obj.analyze(R,c(1))];
+            out = [out obj.analyze(R,c(end))];
         end
     end
 
